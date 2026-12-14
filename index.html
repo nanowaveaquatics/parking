@@ -1,0 +1,1103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nano Wave Aquatics | Official Store Launching Soon</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: #030e11;
+      color: #fff;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      overflow-x: hidden;
+    }
+
+    #aquascapeCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 480px;
+      padding: 40px 20px 64px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+      z-index: 10;
+    }
+
+    .logo-badge {
+      width: 116px;
+      height: 116px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 50% 35%, rgba(8, 44, 54, .94), rgba(3, 21, 28, .96));
+      border: 2.5px solid #00f0ff;
+      box-shadow: 0 0 28px rgba(0, 240, 255, .38), 0 10px 24px rgba(0, 0, 0, .65), inset 0 0 18px rgba(0, 240, 255, .22);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 18px;
+      overflow: hidden;
+    }
+    .logo-badge img { width: 84%; height: 84%; object-fit: contain; display: block; }
+    .logo-vector { width: 88%; height: 88%; display: block; }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(5, 28, 38, .85);
+      border: 1px solid rgba(0, 240, 255, .42);
+      box-shadow: 0 0 16px rgba(0, 240, 255, .18);
+      font-size: .72rem;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: #00f0ff;
+      margin-bottom: 14px;
+    }
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #00f0ff;
+      box-shadow: 0 0 8px #00f0ff;
+      animation: pulseDot 2s infinite ease-in-out;
+    }
+    @keyframes pulseDot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: .45; transform: scale(.82); }
+    }
+
+    h1 {
+      font-size: 1.85rem;
+      font-weight: 800;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      text-align: center;
+      text-shadow: 0 2px 12px rgba(0, 240, 255, .45), 0 2px 6px rgba(0, 0, 0, .85);
+      margin-bottom: 8px;
+      line-height: 1.15;
+    }
+
+    .subtitle {
+      font-size: .78rem;
+      font-weight: 600;
+      color: #38e8d8;
+      text-transform: uppercase;
+      letter-spacing: .055em;
+      text-align: center;
+      margin-bottom: 24px;
+      max-width: 400px;
+      line-height: 1.45;
+      text-shadow: 0 1px 6px rgba(0, 0, 0, .85);
+    }
+
+    .hero-card {
+      width: 100%;
+      border-radius: 16px;
+      background: rgba(5, 24, 34, .82);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(0, 240, 255, .32);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, .55), inset 0 0 20px rgba(0, 240, 255, .06);
+      padding: 22px 20px;
+      text-align: center;
+      margin-bottom: 16px;
+    }
+    .hero-card h2 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: #fff;
+      letter-spacing: .02em;
+      margin-bottom: 8px;
+    }
+    .hero-card p {
+      font-size: .84rem;
+      line-height: 1.55;
+      color: #b5eaee;
+      margin-bottom: 14px;
+    }
+    .lag-strip {
+      display: inline-block;
+      padding: 6px 12px;
+      border-radius: 10px;
+      background: rgba(0, 212, 184, .12);
+      border: 1px solid rgba(0, 212, 184, .28);
+      font-size: .73rem;
+      font-weight: 600;
+      color: #38e8d8;
+    }
+
+    .actions-stack {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .btn, .contact-card {
+      width: 100%;
+      border-radius: 14px;
+      transition: transform .22s cubic-bezier(.25, .8, .25, 1), box-shadow .22s ease, border-color .22s ease, background-color .22s ease;
+    }
+
+    .btn {
+      display: flex;
+      align-items: center;
+      padding: 15px 18px;
+      text-decoration: none;
+      font-size: .95rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      margin-right: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .btn-text { flex-grow: 1; display: flex; flex-direction: column; text-align: left; }
+    .btn-title { font-weight: 700; letter-spacing: .02em; line-height: 1.25; }
+    .btn-desc { font-size: .73rem; font-weight: 500; margin-top: 2px; line-height: 1.3; }
+    .btn-arrow { font-size: .95rem; margin-left: 10px; opacity: .78; transition: transform .2s ease, opacity .2s ease; }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #00f0ff 0%, #00c4b4 100%);
+      color: #021017;
+      border: 1px solid #6ef9ff;
+      box-shadow: 0 6px 22px rgba(0, 240, 255, .34);
+    }
+    .btn-primary .btn-icon { background: rgba(2, 16, 23, .14); color: #021017; }
+    .btn-primary .btn-title { color: #021017; }
+    .btn-primary .btn-desc { color: rgba(2, 16, 23, .84); }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(0, 240, 255, .5); }
+    .btn-primary:hover .btn-arrow { transform: translateX(3px); opacity: 1; }
+
+    .btn-secondary, .contact-card {
+      background: rgba(5, 24, 34, .78);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(0, 240, 255, .28);
+      color: #fff;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, .42);
+    }
+    .btn-secondary .btn-icon, .contact-link .btn-icon {
+      background: rgba(0, 240, 255, .12);
+      border: 1px solid rgba(0, 240, 255, .24);
+      color: #00f0ff;
+    }
+    .btn-secondary .btn-desc, .contact-link .btn-desc { color: #9be3e8; }
+
+    .btn-secondary:hover, .contact-card:hover {
+      transform: translateY(-2px);
+      background: rgba(7, 35, 48, .88);
+      border-color: #00f0ff;
+      box-shadow: 0 8px 22px rgba(0, 240, 255, .24);
+    }
+    .btn-secondary:hover .btn-arrow { transform: translateX(3px); opacity: 1; color: #00f0ff; }
+
+    .contact-card { display: flex; align-items: center; }
+    .contact-link {
+      display: flex;
+      align-items: center;
+      flex-grow: 1;
+      padding: 15px 10px 15px 18px;
+      text-decoration: none;
+      color: #fff;
+      font-size: .95rem;
+      font-weight: 700;
+      min-width: 0;
+    }
+    .contact-link .btn-desc { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .copy-email-btn {
+      margin-right: 14px;
+      padding: 9px 14px;
+      border-radius: 10px;
+      background: rgba(0, 240, 255, .14);
+      border: 1px solid rgba(0, 240, 255, .35);
+      color: #00f0ff;
+      font: inherit;
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .03em;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background-color .18s ease, color .18s ease, border-color .18s ease;
+    }
+    .copy-email-btn:hover { background: rgba(0, 240, 255, .26); border-color: #00f0ff; }
+    .copy-email-btn.copied { background: linear-gradient(135deg, #00f0ff 0%, #00c4b4 100%); color: #021017; border-color: #6ef9ff; }
+
+    .social-row {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+    .social-chip {
+      width: 46px;
+      height: 46px;
+      border-radius: 13px;
+      background: rgba(5, 24, 34, .8);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(0, 240, 255, .28);
+      color: #00f0ff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      transition: transform .2s ease, border-color .2s ease, background-color .2s ease, box-shadow .2s ease;
+    }
+    .social-chip:hover {
+      transform: translateY(-2px);
+      background: rgba(7, 35, 48, .92);
+      border-color: #00f0ff;
+      box-shadow: 0 6px 18px rgba(0, 240, 255, .26);
+    }
+
+    footer {
+      font-size: .72rem;
+      color: rgba(155, 227, 232, .68);
+      text-align: center;
+      margin-top: auto;
+      letter-spacing: .06em;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, .85);
+    }
+    footer p { margin-top: 4px; color: rgba(0, 240, 255, .55); }
+  </style>
+</head>
+<body>
+
+  <canvas id="aquascapeCanvas"></canvas>
+
+  <main class="container">
+    <div class="logo-badge">
+      <svg class="logo-vector" viewBox="0 0 220 220" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Nano Wave Aquatics Logo">
+        <defs>
+          <linearGradient id="nwWaveGrad1" x1="20" y1="120" x2="185" y2="150" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#00d4b8"/><stop offset="55%" stop-color="#00f0ff"/><stop offset="100%" stop-color="#009cb8"/>
+          </linearGradient>
+          <linearGradient id="nwWaveGrad2" x1="35" y1="135" x2="175" y2="160" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#007e94"/><stop offset="60%" stop-color="#00c4b4"/><stop offset="100%" stop-color="#00f0ff"/>
+          </linearGradient>
+          <linearGradient id="nwShrimpGrad" x1="72" y1="84" x2="132" y2="128" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#5cfaff"/><stop offset="50%" stop-color="#00e5d4"/><stop offset="100%" stop-color="#0097a7"/>
+          </linearGradient>
+          <linearGradient id="nwGuppyGrad" x1="118" y1="68" x2="196" y2="124" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#7efcff"/><stop offset="55%" stop-color="#00f0ff"/><stop offset="100%" stop-color="#00b8c8"/>
+          </linearGradient>
+        </defs>
+        <path d="M22 132C52 108 86 112 114 132 138 148 162 146 178 134 166 154 136 158 108 140 80 122 48 118 22 132Z" fill="url(#nwWaveGrad1)"/>
+        <path d="M38 143C64 126 90 130 114 146 136 160 158 158 172 146 158 164 132 166 108 151 84 136 58 134 38 143Z" fill="url(#nwWaveGrad2)"/>
+        <path d="M126 134C142 142 158 138 164 122 168 132 172 140 176 144 162 152 140 148 126 134Z" fill="url(#nwWaveGrad1)"/>
+        <path d="M84 96C72 82 86 72 110 74" stroke="#00f0ff" stroke-width="2" stroke-linecap="round"/>
+        <path d="M84 98C75 86 88 78 106 80" stroke="#00d4b8" stroke-width="1.5" stroke-linecap="round"/>
+        <path d="M81 95C90 92 99 95 104 100L98 106C92 103 85 100 81 95Z" fill="url(#nwShrimpGrad)"/>
+        <path d="M105 101C109 103 112 106 114 109L107 113C105 110 102 108 99 107Z" fill="url(#nwShrimpGrad)"/>
+        <path d="M115 110C118 113 120 116 121 120L114 122C113 119 111 116 108 114Z" fill="url(#nwShrimpGrad)"/>
+        <path d="M122 121L127 131H122L118 123Z" fill="#00b4c4"/>
+        <path d="M117 123L120 132L116 131L114 123Z" fill="#0094a8"/>
+        <circle cx="88" cy="96.5" r="1.4" fill="#03151c"/>
+        <path d="M88 101L81 106 78 111M92 103L86 109 84 115" stroke="#00f0ff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M96 105L92 112 91 118" stroke="#00e5d4" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M100 107L97 114 97 120M104 111L102 116M108 115L106 120M112 119L110 124" stroke="#00d4b8" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M118 88C126 81 138 81 148 85 154 87 160 88 164 87 174 83 186 81 196 84 191 91 189 99 191 108 192 115 194 121 197 126 187 123 179 116 173 107 168 100 162 97 155 97 145 98 133 96 124 92 120 90 118 89 118 88Z" stroke="url(#nwGuppyGrad)" stroke-width="2.4" stroke-linejoin="round" fill="rgba(0,240,255,.08)"/>
+        <path d="M142 82C146 73 155 71 162 76 166 79 170 79 173 77 169 83 162 86 153 85" stroke="url(#nwGuppyGrad)" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" fill="rgba(0,240,255,.12)"/>
+        <path d="M136 96C138 102 143 105 148 105 144 101 142 98 141 96" stroke="#00f0ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="rgba(0,240,255,.16)"/>
+        <path d="M165 90C174 88 183 87 191 88" stroke="#00f0ff" stroke-width="1.3" stroke-linecap="round"/>
+        <path d="M166 93C175 94 183 96 189 99" stroke="#00e5d4" stroke-width="1.3" stroke-linecap="round"/>
+        <path d="M165 96C173 100 180 105 186 112" stroke="#00d4b8" stroke-width="1.3" stroke-linecap="round"/>
+        <circle cx="126" cy="87.5" r="2" fill="#00f0ff"/>
+      </svg>
+    </div>
+
+    <div class="status-pill">
+      <span class="status-dot" aria-hidden="true"></span>
+      <span>Online Store Launching Soon</span>
+    </div>
+
+    <h1>NANO WAVE AQUATICS</h1>
+    <div class="subtitle">West Texas Bred Shrimp • Nano Fish • Snails • Live Cultures • Plants</div>
+
+    <section class="hero-card" aria-label="Store Launch Notice">
+      <h2>Our New Website Is Currently Cycling</h2>
+      <p>
+        We are putting the finishing touches on our official online storefront. While the site is being stocked, you can browse our live auctions and current bred livestock on eBay, view all our links, or message us directly for custom availability.
+      </p>
+      <div class="lag-strip">100% Live Arrival Guarantee &bull; Ships Mon–Tue</div>
+    </section>
+
+    <div class="actions-stack">
+      <a href="https://www.ebay.com/usr/nano_wave_aquatics" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+        <span class="btn-icon" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/>
+          </svg>
+        </span>
+        <div class="btn-text">
+          <span class="btn-title">Shop Current Stock on eBay</span>
+          <span class="btn-desc">Browse available bred shrimp, nano fish &amp; plants today</span>
+        </div>
+        <span class="btn-arrow" aria-hidden="true">➔</span>
+      </a>
+
+      <a href="https://links.nanowaveaquatics.com" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+        <span class="btn-icon" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+          </svg>
+        </span>
+        <div class="btn-text">
+          <span class="btn-title">All Socials &amp; Shipping Policies</span>
+          <span class="btn-desc">Visit links.nanowaveaquatics.com</span>
+        </div>
+        <span class="btn-arrow" aria-hidden="true">➔</span>
+      </a>
+
+      <div class="contact-card">
+        <a href="mailto:nanowaveaquatics@gmail.com?subject=Nano%20Wave%20Aquatics%20Inquiry&body=Hi%20Nano%20Wave%20Aquatics%2C%0A%0AI%27d%20like%20to%20inquire%20about%3A%20" class="contact-link">
+          <span class="btn-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/>
+            </svg>
+          </span>
+          <div class="btn-text">
+            <span class="btn-title">Direct Inquiries &amp; Custom Orders</span>
+            <span class="btn-desc">nanowaveaquatics@gmail.com</span>
+          </div>
+        </a>
+        <button type="button" class="copy-email-btn" id="copy-email-btn" aria-label="Copy email address">Copy</button>
+      </div>
+    </div>
+
+    <nav class="social-row" aria-label="Social Media Links">
+      <a href="https://www.instagram.com/nano_wave_aquatics" target="_blank" rel="noopener noreferrer" class="social-chip" aria-label="Instagram" title="Instagram">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+        </svg>
+      </a>
+      <a href="https://www.youtube.com/@NanoWaveAquatics" target="_blank" rel="noopener noreferrer" class="social-chip" aria-label="YouTube" title="YouTube">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="6 4 20 12 6 20 6 4"/>
+        </svg>
+      </a>
+      <a href="https://x.com/nanowaveaquatic" target="_blank" rel="noopener noreferrer" class="social-chip" aria-label="X / Twitter" title="X / Twitter">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+        </svg>
+      </a>
+    </nav>
+
+    <footer>
+      <div>&copy; 2026 Nano Wave Aquatics</div>
+      <p>West Texas &bull; USA</p>
+    </footer>
+  </main>
+
+  <script>
+    // 1-tap Email Copy
+    (() => {
+      const copyBtn = document.getElementById('copy-email-btn');
+      if (!copyBtn) return;
+      let timer = null;
+      copyBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        const ta = document.createElement('textarea');
+        ta.value = 'nanowaveaquatics@gmail.com';
+        ta.setAttribute('readonly', '');
+        ta.style.cssText = 'position:fixed;opacity:0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); } catch (_) {}
+        document.body.removeChild(ta);
+
+        copyBtn.textContent = 'Copied!';
+        copyBtn.classList.add('copied');
+        clearTimeout(timer);
+        timer = setTimeout(() => {
+          copyBtn.textContent = 'Copy';
+          copyBtn.classList.remove('copied');
+        }, 2200);
+      });
+    })();
+
+    // Optimized Underwater Aquascape Engine
+    (() => {
+      try {
+        const canvas = document.getElementById('aquascapeCanvas');
+        const ctx = canvas && canvas.getContext('2d', { alpha: false });
+        if (!ctx) return;
+
+        const makeLayer = () => {
+          const c = document.createElement('canvas');
+          return [c, c.getContext('2d')];
+        };
+        const [bgBuf, bCtx] = makeLayer();
+        const [rearBuf, rCtx] = makeLayer();
+        const [frontBuf, fCtx] = makeLayer();
+        if (!bCtx || !rCtx || !fCtx) return;
+
+        let W = 1, H = 1, dpr = 1;
+        const reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+        const rand = (s) => { const x = Math.sin(s * 127.1 + 311.7) * 43758.5453123; return x - Math.floor(x); };
+
+        let cachedPlants = null;
+
+        const getMidLeftRidgeY = (nx) => {
+          const t = Math.max(0, Math.min(1, (nx - 0.22) / 0.265));
+          const peakY = H - Math.min(H * 0.205, 185);
+          const toeY = H - Math.min(H * 0.045, 42);
+          return peakY + (toeY - peakY) * Math.pow(t, 1.15) - (Math.sin(t * Math.PI) * 10 - Math.sin(t * Math.PI * 3) * 2.5);
+        };
+        const getMidRightRidgeY = (nx) => {
+          const t = Math.max(0, Math.min(1, (nx - 0.548) / 0.212));
+          const sH = Math.min(H * 0.24, 215);
+          return (H - sH * 0.16) + ((H - sH * 0.66) - (H - sH * 0.16)) * Math.pow(t, 0.95) - Math.sin(t * Math.PI) * 6;
+        };
+        const getFarLeftRidgeY = (nx) => {
+          const t = Math.max(0, Math.min(1, (nx - 0.01) / 0.145));
+          const sH = Math.min(H * 0.24, 215);
+          return (H - sH * 0.93) + ((H - sH * 0.61) - (H - sH * 0.93)) * Math.pow(t, 1.25);
+        };
+
+        const drawPoly = (c, pts, fill, stroke) => {
+          c.beginPath();
+          c.moveTo(pts[0][0], pts[0][1]);
+          for (let i = 1; i < pts.length; i++) c.lineTo(pts[i][0], pts[i][1]);
+          c.closePath();
+          c.fillStyle = fill;
+          c.fill();
+          if (stroke) { c.strokeStyle = stroke; c.lineWidth = 1.1; c.lineJoin = 'round'; c.stroke(); }
+        };
+
+        const drawMoss = (c, cx, cy, rx, ry, seed) => {
+          c.fillStyle = '#031214';
+          c.beginPath(); c.ellipse(cx, cy + ry * 0.12, rx * 1.08, ry * 0.42, 0, 0, Math.PI * 2); c.fill();
+          c.fillStyle = '#052720';
+          c.beginPath(); c.ellipse(cx, cy, rx, ry, 0, Math.PI, Math.PI * 2); c.fill();
+          c.fillStyle = '#094b3b';
+          c.beginPath(); c.ellipse(cx, cy - ry * 0.04, rx * 0.94, ry * 0.88, 0, Math.PI, Math.PI * 2); c.fill();
+
+          const n = Math.max(6, Math.floor(rx * 0.52));
+          for (let i = 0; i < n; i++) {
+            const r1 = rand(seed + i * 3.1), r2 = rand(seed + i * 7.7);
+            const a = Math.PI + r1 * Math.PI, d = 0.25 + r2 * 0.72;
+            c.fillStyle = r2 > 0.62 ? '#148f6c' : r2 > 0.3 ? '#0c6951' : '#073d31';
+            c.beginPath(); c.arc(cx + Math.cos(a) * rx * d, cy + Math.sin(a) * ry * d, 2.6 + r1 * 4.5, 0, Math.PI * 2); c.fill();
+          }
+        };
+
+        const drawStems = (c, bx, by, hPx, spread, seed) => {
+          for (let s = 0; s < 6; s++) {
+            const r1 = rand(seed + s * 4.3);
+            const lean = ((s / 5) - 0.5) * spread;
+            const tx = bx + lean, ty = by - hPx * (0.62 + r1 * 0.38);
+            c.strokeStyle = '#08473c'; c.lineWidth = 1.35;
+            c.beginPath(); c.moveTo(bx + lean * 0.15, by); c.quadraticCurveTo(bx + lean * 0.55, (by + ty) * 0.5, tx, ty); c.stroke();
+
+            for (let p = 1; p <= 4; p++) {
+              const t = p / 4.4;
+              const lx = bx + lean * (0.15 + 0.85 * t), ly = by + (ty - by) * t;
+              const sz = (4 - p * 0.42) * (0.85 + r1 * 0.32);
+              c.fillStyle = p >= 3 ? '#22cf9e' : p === 2 ? '#139e79' : '#0b6e54';
+              for (const side of [-1, 1]) {
+                c.save(); c.translate(lx + side * sz * 0.78, ly); c.rotate(side * 0.52);
+                c.beginPath(); c.ellipse(0, 0, sz, sz * 0.64, 0, 0, Math.PI * 2); c.fill();
+                c.restore();
+              }
+            }
+          }
+        };
+
+        const drawBranch = (c, x0, y0, cx, cy, x1, y1, bw, tw) => {
+          const dx = x1 - x0, dy = y1 - y0, len = Math.max(1, Math.hypot(dx, dy));
+          let nx = -dy / len, ny = dx / len;
+          if (ny < 0) { nx = -nx; ny = -ny; }
+          const g = c.createLinearGradient(x0, y0, x1, y1);
+          g.addColorStop(0, '#1c1512'); g.addColorStop(0.55, '#2e221c'); g.addColorStop(1, '#3d2e26');
+          c.fillStyle = g;
+          c.beginPath();
+          c.moveTo(x0 - nx * bw * 0.5, y0 - ny * bw * 0.5);
+          c.quadraticCurveTo(cx - nx * (bw + tw) * 0.25, cy - ny * (bw + tw) * 0.25, x1 - nx * tw * 0.5, y1 - ny * tw * 0.5);
+          c.lineTo(x1 + nx * tw * 0.5, y1 + ny * tw * 0.5);
+          c.quadraticCurveTo(cx + nx * (bw + tw) * 0.25, cy + ny * (bw + tw) * 0.25, x0 + nx * bw * 0.5, y0 + ny * bw * 0.5);
+          c.closePath(); c.fill();
+
+          c.strokeStyle = 'rgba(92, 74, 62, .45)'; c.lineWidth = 1.1;
+          c.beginPath(); c.moveTo(x0 - nx * bw * 0.18, y0 - ny * bw * 0.18); c.quadraticCurveTo(cx - nx * 1.5, cy - ny * 1.5, x1, y1); c.stroke();
+        };
+
+        const drawLog = (c, x0, y0, x1, y1, r) => {
+          const dx = x1 - x0, dy = y1 - y0, len = Math.max(1, Math.hypot(dx, dy));
+          const ang = Math.atan2(dy, dx);
+          let nx = -dy / len, ny = dx / len;
+          if (ny < 0) { nx = -nx; ny = -ny; }
+
+          c.fillStyle = 'rgba(2, 9, 11, .72)';
+          c.beginPath();
+          c.moveTo(x0 - nx * r * 0.6, y0 - ny * r * 0.6 + 3);
+          c.lineTo(x1 - nx * r * 0.55, y1 - ny * r * 0.55 + 3);
+          c.lineTo(x1 + nx * r * 1.15, y1 + ny * r * 1.15 + 4);
+          c.lineTo(x0 + nx * r * 1.15, y0 + ny * r * 1.15 + 4);
+          c.closePath(); c.fill();
+
+          const bg = c.createLinearGradient(x0 - nx * r, y0 - ny * r, x0 + nx * r, y0 + ny * r);
+          bg.addColorStop(0, '#45342b'); bg.addColorStop(0.35, '#2f231d'); bg.addColorStop(0.78, '#1d1512'); bg.addColorStop(1, '#110c0a');
+          c.fillStyle = bg;
+          c.beginPath();
+          c.moveTo(x0 - nx * r, y0 - ny * r);
+          c.lineTo(x1 - nx * r * 0.88, y1 - ny * r * 0.88);
+          c.lineTo(x1 + nx * r * 0.88, y1 + ny * r * 0.88);
+          c.lineTo(x0 + nx * r, y0 + ny * r);
+          c.closePath(); c.fill();
+
+          c.strokeStyle = 'rgba(18, 13, 11, .65)'; c.lineWidth = 1;
+          for (let g = -0.5; g <= 0.5; g += 0.33) {
+            c.beginPath();
+            c.moveTo(x0 + nx * r * g, y0 + ny * r * g);
+            c.quadraticCurveTo((x0 + x1) * 0.5 + nx * r * (g + 0.12), (y0 + y1) * 0.5 + ny * r * (g + 0.12), x1 + nx * r * 0.85 * g, y1 + ny * r * 0.85 * g);
+            c.stroke();
+          }
+
+          c.strokeStyle = 'rgba(105, 84, 71, .45)'; c.lineWidth = 1.05;
+          c.beginPath(); c.moveTo(x0 - nx * r * 0.88, y0 - ny * r * 0.88); c.lineTo(x1 - nx * r * 0.78, y1 - ny * r * 0.78); c.stroke();
+
+          c.save(); c.translate(x1, y1); c.rotate(ang);
+          c.fillStyle = '#3b2c24'; c.strokeStyle = '#17110e'; c.lineWidth = 1.2;
+          c.beginPath(); c.ellipse(0, 0, r * 0.44, r * 0.88, 0, 0, Math.PI * 2); c.fill(); c.stroke();
+          c.strokeStyle = 'rgba(94, 74, 62, .45)'; c.lineWidth = 0.85;
+          c.beginPath(); c.ellipse(0, 0, r * 0.22, r * 0.46, 0, 0, Math.PI * 2); c.stroke();
+          c.restore();
+
+          c.fillStyle = '#0c5e4b';
+          c.beginPath(); c.ellipse(x0 + dx * 0.45 - nx * r * 0.78, y0 + dy * 0.45 - ny * r * 0.78, r * 1.1, r * 0.36, ang, 0, Math.PI * 2); c.fill();
+        };
+
+        function buildStaticLayers() {
+          const pw = Math.max(1, Math.floor(W * dpr));
+          const ph = Math.max(1, Math.floor(H * dpr));
+          for (const [buf, c] of [[bgBuf, bCtx], [rearBuf, rCtx], [frontBuf, fCtx]]) {
+            buf.width = pw; buf.height = ph;
+            c.setTransform(dpr, 0, 0, dpr, 0, 0);
+            c.clearRect(0, 0, W, H);
+          }
+
+          const bgGrad = bCtx.createLinearGradient(0, 0, 0, H);
+          bgGrad.addColorStop(0, '#07333d'); bgGrad.addColorStop(0.28, '#041c22'); bgGrad.addColorStop(0.68, '#031115'); bgGrad.addColorStop(1, '#020b0e');
+          bCtx.fillStyle = bgGrad; bCtx.fillRect(0, 0, W, H);
+
+          bCtx.save();
+          bCtx.globalCompositeOperation = 'screen';
+          const sunGrad = bCtx.createRadialGradient(W * 0.5, 0, 8, W * 0.5, H * 0.12, W * 0.48);
+          sunGrad.addColorStop(0, 'rgba(56, 255, 244, .52)');
+          sunGrad.addColorStop(0.35, 'rgba(0, 212, 196, .22)');
+          sunGrad.addColorStop(1, 'rgba(0, 0, 0, 0)');
+          bCtx.fillStyle = sunGrad; bCtx.fillRect(0, 0, W, H * 0.55);
+          bCtx.restore();
+
+          const sH = Math.min(H * 0.24, 215);
+          const vTopY = H - sH * 0.34;
+          const bankGrad = rCtx.createLinearGradient(0, H - sH * 1.05, 0, H);
+          bankGrad.addColorStop(0, 'rgba(3, 14, 18, 0)'); bankGrad.addColorStop(0.32, '#041216'); bankGrad.addColorStop(1, '#06181e');
+          rCtx.fillStyle = bankGrad;
+          rCtx.beginPath();
+          rCtx.moveTo(0, H); rCtx.lineTo(0, H - sH * 0.92);
+          rCtx.quadraticCurveTo(W * 0.22, H - sH * 0.72, W * 0.42, vTopY);
+          rCtx.lineTo(W * 0.58, vTopY);
+          rCtx.quadraticCurveTo(W * 0.78, H - sH * 0.68, W, H - sH * 0.98);
+          rCtx.lineTo(W, H); rCtx.closePath(); rCtx.fill();
+
+          const valGrad = rCtx.createLinearGradient(0, vTopY, 0, H);
+          valGrad.addColorStop(0, '#030d10'); valGrad.addColorStop(0.45, '#06171c'); valGrad.addColorStop(1, '#081e25');
+          rCtx.fillStyle = valGrad;
+          rCtx.beginPath();
+          rCtx.moveTo(W * 0.38, vTopY); rCtx.lineTo(W * 0.62, vTopY); rCtx.lineTo(W * 0.74, H); rCtx.lineTo(W * 0.26, H);
+          rCtx.closePath(); rCtx.fill();
+
+          for (let r = 0; r < 14; r++) {
+            const dT = r / 13;
+            const py = vTopY + 6 + Math.pow(dT, 1.15) * (H - vTopY - 6);
+            const halfSpan = W * (0.075 + dT * 0.135);
+            const cols = Math.floor(8 + dT * 10);
+            for (let c = 0; c < cols; c++) {
+              const seed = r * 53 + c * 17 + 9;
+              const px = W * 0.5 + (((c + 0.5) / cols) - 0.5) * halfSpan * 2 + (rand(seed) - 0.5) * (halfSpan * 1.5 / cols);
+              const fy = py + (rand(seed + 2) - 0.5) * (3 + dT * 5);
+              const rx = (2.6 + dT * 5.8) * (0.78 + rand(seed + 4) * 0.45);
+              const ry = rx * (0.52 + rand(seed + 6) * 0.18);
+              const tilt = (rand(seed + 8) - 0.5) * 0.35;
+
+              rCtx.fillStyle = '#041014';
+              rCtx.beginPath(); rCtx.ellipse(px, fy + 1.5, rx * 1.05, ry * 1.05, tilt, 0, Math.PI * 2); rCtx.fill();
+
+              const pg = rCtx.createLinearGradient(px, fy - ry, px, fy + ry);
+              pg.addColorStop(0, rand(seed + 10) > 0.5 ? '#264954' : '#1d3a44');
+              pg.addColorStop(0.55, '#11252c'); pg.addColorStop(1, '#071317');
+              rCtx.fillStyle = pg;
+              rCtx.beginPath(); rCtx.ellipse(px, fy, rx, ry, tilt, 0, Math.PI * 2); rCtx.fill();
+            }
+          }
+
+          drawMoss(rCtx, W * 0.14, H - sH * 0.58, W * 0.12, sH * 0.28, 11);
+          drawMoss(rCtx, W * 0.28, H - sH * 0.44, W * 0.11, sH * 0.25, 23);
+          drawMoss(rCtx, W * 0.40, H - sH * 0.28, W * 0.08, sH * 0.18, 31);
+          drawMoss(rCtx, W * 0.60, H - sH * 0.28, W * 0.09, sH * 0.19, 37);
+          drawMoss(rCtx, W * 0.74, H - sH * 0.46, W * 0.13, sH * 0.27, 51);
+          drawMoss(rCtx, W * 0.89, H - sH * 0.64, W * 0.13, sH * 0.30, 67);
+
+          drawStems(rCtx, W * 0.38, H - sH * 0.30, sH * 0.34, 42, 101);
+          drawStems(rCtx, W * 0.44, H - sH * 0.22, sH * 0.24, 30, 119);
+          drawStems(rCtx, W * 0.59, H - sH * 0.26, sH * 0.28, 36, 137);
+          drawStems(rCtx, W * 0.31, H - sH * 0.38, sH * 0.30, 38, 151);
+          drawStems(rCtx, W * 0.69, H - sH * 0.34, sH * 0.32, 40, 167);
+
+          drawBranch(rCtx, W * 0.16, H - sH * 0.48, W * 0.26, H - sH * 0.86, W * 0.37, H - sH * 0.96, 13, 2.2);
+          drawBranch(rCtx, W * 0.24, H - sH * 0.72, W * 0.31, H - sH * 0.78, W * 0.39, H - sH * 0.75, 7, 1.5);
+          drawBranch(rCtx, W * 0.84, H - sH * 0.46, W * 0.73, H - sH * 0.88, W * 0.62, H - sH * 0.98, 14, 2.2);
+          drawBranch(rCtx, W * 0.75, H - sH * 0.74, W * 0.68, H - sH * 0.82, W * 0.60, H - sH * 0.78, 7.5, 1.6);
+
+          drawLog(rCtx, W * 0.18, H - sH * 0.40, W * 0.35, H - sH * 0.56, 11);
+          drawLog(rCtx, W * 0.80, H - sH * 0.42, W * 0.63, H - sH * 0.54, 11.5);
+          drawLog(rCtx, W * 0.41, H - sH * 0.14, W * 0.57, H - sH * 0.19, 7.5);
+          drawBranch(rCtx, W * 0.43, H - sH * 0.12, W * 0.49, H - sH * 0.15, W * 0.55, H - sH * 0.11, 5.5, 1.8);
+
+          for (const bl of [
+            { x: W * 0.45, y: H - sH * 0.08, rx: 11, ry: 4.5, rot: 0.24 },
+            { x: W * 0.54, y: H - sH * 0.14, rx: 9.5, ry: 4.0, rot: -0.32 },
+            { x: W * 0.49, y: H - sH * 0.04, rx: 12, ry: 4.8, rot: 0.12 }
+          ]) {
+            rCtx.save(); rCtx.translate(bl.x, bl.y); rCtx.rotate(bl.rot);
+            rCtx.fillStyle = '#241a15'; rCtx.beginPath(); rCtx.ellipse(0, 0, bl.rx, bl.ry, 0, 0, Math.PI * 2); rCtx.fill();
+            rCtx.strokeStyle = 'rgba(79, 61, 50, .5)'; rCtx.lineWidth = 0.8;
+            rCtx.beginPath(); rCtx.moveTo(-bl.rx * 0.85, 0); rCtx.lineTo(bl.rx * 0.85, 0); rCtx.stroke();
+            rCtx.restore();
+          }
+
+          fCtx.fillStyle = 'rgba(2, 9, 12, .72)';
+          fCtx.beginPath();
+          fCtx.ellipse(W * 0.36, H - sH * 0.03, W * 0.15, 16, 0.08, 0, Math.PI * 2);
+          fCtx.ellipse(W * 0.66, H - sH * 0.03, W * 0.15, 16, -0.08, 0, Math.PI * 2);
+          fCtx.fill();
+
+          drawPoly(fCtx, [[-10, H + 5], [-10, H - sH * 0.96], [W * 0.07, H - sH * 0.88], [W * 0.16, H - sH * 0.62], [W * 0.24, H - sH * 0.24], [W * 0.26, H + 5]], '#0b171c');
+          drawPoly(fCtx, [[-6, H - sH * 0.94], [W * 0.068, H - sH * 0.87], [W * 0.155, H - sH * 0.61], [W * 0.11, H - sH * 0.54], [W * 0.03, H - sH * 0.68], [-6, H - sH * 0.72]], '#254350', 'rgba(72,128,145,.42)');
+          drawPoly(fCtx, [[-6, H - sH * 0.66], [W * 0.04, H - sH * 0.63], [W * 0.125, H - sH * 0.47], [W * 0.22, H - sH * 0.23], [W * 0.14, H - sH * 0.18], [W * 0.04, H - sH * 0.36], [-6, H - sH * 0.42]], '#182e37', 'rgba(56,102,117,.32)');
+          drawPoly(fCtx, [[-6, H - sH * 0.35], [W * 0.05, H - sH * 0.31], [W * 0.15, H - sH * 0.12], [W * 0.21, H + 4], [-6, H + 4]], '#0f1e24', 'rgba(46,84,97,.25)');
+
+          drawPoly(fCtx, [[W * 0.21, H + 5], [W * 0.225, getMidLeftRidgeY(0.225)], [W * 0.275, getMidLeftRidgeY(0.275)], [W * 0.38, getMidLeftRidgeY(0.38)], [W * 0.485, getMidLeftRidgeY(0.485)], [W * 0.47, H + 5]], '#0b181d');
+          drawPoly(fCtx, [[W * 0.226, getMidLeftRidgeY(0.226)], [W * 0.275, getMidLeftRidgeY(0.275)], [W * 0.38, getMidLeftRidgeY(0.38)], [W * 0.481, getMidLeftRidgeY(0.48)], [W * 0.41, H - sH * 0.26], [W * 0.31, H - sH * 0.56], [W * 0.24, H - sH * 0.62]], '#254350', 'rgba(82,145,163,.46)');
+          drawPoly(fCtx, [[W * 0.24, H - sH * 0.56], [W * 0.33, H - sH * 0.48], [W * 0.44, H - sH * 0.22], [W * 0.47, H + 4], [W * 0.34, H + 4], [W * 0.26, H - sH * 0.26]], '#182e37', 'rgba(58,106,122,.32)');
+          drawPoly(fCtx, [[W * 0.23, H - sH * 0.24], [W * 0.32, H - sH * 0.21], [W * 0.41, H - sH * 0.06], [W * 0.38, H + 4], [W * 0.22, H + 4]], '#102026', 'rgba(46,85,98,.24)');
+
+          drawPoly(fCtx, [[W * 0.535, H + 5], [W * 0.545, H - sH * 0.16], [W * 0.65, H - sH * 0.44], [W * 0.76, H - sH * 0.66], [W * 0.83, H - sH * 0.64], [W * 0.81, H + 5]], '#0b171c');
+          drawPoly(fCtx, [[W * 0.548, H - sH * 0.16], [W * 0.65, H - sH * 0.44], [W * 0.76, H - sH * 0.66], [W * 0.81, H - sH * 0.62], [W * 0.71, H - sH * 0.38], [W * 0.61, H - sH * 0.14]], '#254350', 'rgba(76,136,153,.44)');
+          drawPoly(fCtx, [[W * 0.58, H - sH * 0.12], [W * 0.70, H - sH * 0.34], [W * 0.79, H - sH * 0.48], [W * 0.77, H + 4], [W * 0.55, H + 4]], '#182e37', 'rgba(54,98,112,.3)');
+
+          drawPoly(fCtx, [[W * 0.75, H + 5], [W * 0.77, H - sH * 0.38], [W * 0.88, H - sH * 0.78], [W + 10, H - sH * 1.15], [W + 10, H + 5]], '#0a151a');
+          drawPoly(fCtx, [[W * 0.88, H - sH * 0.78], [W + 8, H - sH * 1.14], [W + 8, H - sH * 0.82], [W * 0.92, H - sH * 0.58]], '#254350', 'rgba(78,140,158,.44)');
+          drawPoly(fCtx, [[W * 0.76, H - sH * 0.36], [W * 0.89, H - sH * 0.56], [W + 8, H - sH * 0.66], [W + 8, H - sH * 0.28], [W * 0.86, H - sH * 0.14], [W * 0.77, H - sH * 0.18]], '#182e37', 'rgba(64,118,134,.36)');
+          drawPoly(fCtx, [[W * 0.77, H - sH * 0.16], [W * 0.88, H - sH * 0.12], [W + 8, H - sH * 0.24], [W + 8, H + 5], [W * 0.76, H + 5]], '#102026', 'rgba(46,84,96,.26)');
+
+          drawStems(fCtx, W * 0.215, H - sH * 0.04, sH * 0.32, 34, 201);
+          drawStems(fCtx, W * 0.475, H - sH * 0.02, sH * 0.21, 24, 211);
+          drawStems(fCtx, W * 0.542, H - sH * 0.03, sH * 0.23, 26, 217);
+          drawStems(fCtx, W * 0.785, H - sH * 0.05, sH * 0.30, 32, 223);
+
+          const makeLeafGrad = (bx, by, tx, ty, c0, c1, c2) => {
+            const g = ctx.createLinearGradient(bx, by, tx, ty);
+            g.addColorStop(0, c0); g.addColorStop(0.55, c1); g.addColorStop(1, c2);
+            return g;
+          };
+
+          const buildGroup = (bx, by, specs) => specs.map(sp => {
+            const tx = bx + Math.cos(sp.a) * sp.l, ty = by + Math.sin(sp.a) * sp.l;
+            return { ...sp, bx, by, grad: makeLeafGrad(bx, by, tx, ty, sp.c0, sp.c1, sp.c2) };
+          });
+
+          cachedPlants = {
+            ribbons: [
+              ...buildGroup(W * 0.22, H - sH * 0.42, [
+                { a: -1.82, l: sH * 1.18, w: 5.5, p: 0.2, c0: '#053b36', c1: '#0b7867', c2: '#1ec4a3' },
+                { a: -1.66, l: sH * 1.34, w: 6.0, p: 0.8, c0: '#06453e', c1: '#0e8f7b', c2: '#29dbba' },
+                { a: -1.50, l: sH * 1.12, w: 5.0, p: 1.4, c0: '#053b36', c1: '#0a7363', c2: '#1ab899' },
+                { a: -1.36, l: sH * 0.94, w: 4.5, p: 2.0, c0: '#04332f', c1: '#096658', c2: '#16a388' }
+              ]),
+              ...buildGroup(W * 0.51, H - sH * 0.22, [
+                { a: -1.78, l: sH * 0.72, w: 4.2, p: 0.5, c0: '#043635', c1: '#0b756d', c2: '#1ec7b8' },
+                { a: -1.58, l: sH * 0.86, w: 4.8, p: 1.1, c0: '#054240', c1: '#0f8f85', c2: '#2be0cf' },
+                { a: -1.38, l: sH * 0.76, w: 4.4, p: 1.7, c0: '#043635', c1: '#0b756d', c2: '#1ec7b8' },
+                { a: -1.22, l: sH * 0.62, w: 3.8, p: 2.3, c0: '#042e2d', c1: '#09615a', c2: '#17ab9e' }
+              ]),
+              ...buildGroup(W * 0.81, H - sH * 0.36, [
+                { a: -1.94, l: sH * 1.05, w: 5.2, p: 0.4, c0: '#053b36', c1: '#0c7d6c', c2: '#20c9a8' },
+                { a: -1.75, l: sH * 1.24, w: 5.8, p: 1.0, c0: '#064741', c1: '#109480', c2: '#2ce0be' },
+                { a: -1.56, l: sH * 1.14, w: 5.2, p: 1.6, c0: '#053b36', c1: '#0c7d6c', c2: '#20c9a8' },
+                { a: -1.40, l: sH * 0.92, w: 4.6, p: 2.2, c0: '#04332f', c1: '#096658', c2: '#16a388' }
+              ])
+            ],
+            rosettes: [
+              ...buildGroup(W * 0.33, H - sH * 0.40, [
+                { a: -2.25, l: sH * 0.56, w: 9, p: 0.3, c0: '#053d38', c1: '#0c7a6b', c2: '#1cc2a6', cv: '#3eedce' },
+                { a: -1.85, l: sH * 0.68, w: 10, p: 1.0, c0: '#064741', c1: '#109180', c2: '#25d9ba', cv: '#54f7da' },
+                { a: -1.42, l: sH * 0.64, w: 10, p: 1.7, c0: '#064741', c1: '#109180', c2: '#25d9ba', cv: '#54f7da' },
+                { a: -1.02, l: sH * 0.52, w: 9, p: 2.3, c0: '#053d38', c1: '#0c7a6b', c2: '#1cc2a6', cv: '#3eedce' }
+              ]),
+              ...buildGroup(W * 0.77, H - sH * 0.36, [
+                { a: -2.35, l: sH * 0.62, w: 10, p: 0.6, c0: '#054045', c1: '#0e8582', c2: '#20cfc7', cv: '#4cf5ec' },
+                { a: -1.92, l: sH * 0.74, w: 11, p: 1.3, c0: '#064d52', c1: '#129e9a', c2: '#29e3da', cv: '#66faf2' },
+                { a: -1.48, l: sH * 0.68, w: 10, p: 1.9, c0: '#064d52', c1: '#129e9a', c2: '#29e3da', cv: '#66faf2' },
+                { a: -1.08, l: sH * 0.54, w: 9, p: 2.5, c0: '#054045', c1: '#0e8582', c2: '#20cfc7', cv: '#4cf5ec' }
+              ]),
+              ...buildGroup(W * 0.14, H - sH * 0.44, [
+                { a: -1.88, l: sH * 1.48, w: 16, p: 0.0, c0: '#05444a', c1: '#0b7d7d', c2: '#1cc2ba', cv: '#32ede0' },
+                { a: -1.62, l: sH * 1.36, w: 18, p: 0.7, c0: '#064e54', c1: '#0e9491', c2: '#22d9cf', cv: '#4cf7eb' },
+                { a: -1.28, l: sH * 1.22, w: 17, p: 1.3, c0: '#07585e', c1: '#11a6a1', c2: '#28e6db', cv: '#5cfaf0' },
+                { a: -0.92, l: sH * 1.14, w: 19, p: 0.4, c0: '#08646b', c1: '#15b8b2', c2: '#34f2e6', cv: '#75fcf3', isPerch: true },
+                { a: -0.54, l: sH * 0.98, w: 16, p: 1.9, c0: '#07565c', c1: '#109c97', c2: '#24ded3', cv: '#52f7ec' },
+                { a: -2.18, l: sH * 1.16, w: 15, p: 2.3, c0: '#04393e', c1: '#096b6b', c2: '#16ab9f', cv: '#2ad6ca' }
+              ]),
+              ...buildGroup(W * 0.67, H - sH * 0.24, [
+                { a: -2.42, l: sH * 0.92, w: 14, p: 0.5, c0: '#064d54', c1: '#0f9490', c2: '#22dbd0', cv: '#54f7ec' },
+                { a: -2.02, l: sH * 1.06, w: 16, p: 1.2, c0: '#075961', c1: '#12aba6', c2: '#2ce8dc', cv: '#66faf0' },
+                { a: -1.64, l: sH * 1.14, w: 16, p: 1.8, c0: '#08636b', c1: '#15b8b2', c2: '#32f0e4', cv: '#75fcf3' },
+                { a: -1.25, l: sH * 1.02, w: 15, p: 2.4, c0: '#065259', c1: '#109c97', c2: '#24ded3', cv: '#52f7ec' },
+                { a: -0.86, l: sH * 0.86, w: 13, p: 0.9, c0: '#05434a', c1: '#0c7d7a', c2: '#1bc4ba', cv: '#3ce8dc' }
+              ])
+            ]
+          };
+        }
+
+        function resize() {
+          dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+          W = Math.max(1, window.innerWidth || 360);
+          H = Math.max(1, window.innerHeight || 640);
+          canvas.width = Math.floor(W * dpr);
+          canvas.height = Math.floor(H * dpr);
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          buildStaticLayers();
+        }
+        window.addEventListener('resize', () => {
+          resize();
+          for (let i = 0; i < bubbles.length; i++) {
+            if (bubbles[i].y > H) bubbles[i].y = Math.random() * H;
+          }
+        }, { passive: true });
+        resize();
+
+        const bubbles = Array.from({ length: 34 }, (_, i) => {
+          const lane = i % 3;
+          const bx = lane === 0 ? W * 0.31 : lane === 1 ? W * 0.67 : Math.random() * W;
+          return { x: bx + (Math.random() - 0.5) * 44, y: Math.random() * H, r: 1.5 + Math.random() * 2.4, vy: 0.35 + Math.random() * 0.55, p: Math.random() * 6.28, w: 0.25 + Math.random() * 0.35 };
+        });
+
+        const snails = [
+          { nx: 0.32, min: 0.25, max: 0.445, dir: 1, spd: 0.0042, p: 0.0, sc: 1.0, fill: '#062d36', stroke: '#3ef5e8', ridge: getMidLeftRidgeY },
+          { nx: 0.68, min: 0.57, max: 0.74, dir: -1, spd: 0.0034, p: 2.1, sc: 0.88, fill: '#052730', stroke: '#29e3d5', ridge: getMidRightRidgeY },
+          { nx: 0.06, min: 0.02, max: 0.135, dir: 1, spd: 0.0029, p: 4.2, sc: 0.82, fill: '#07323b', stroke: '#54f7ea', ridge: getFarLeftRidgeY }
+        ];
+
+        const shrimp = { mode: 'graze', timer: 0, x: 0, y: 0, vx: 0, vy: 0, facing: 1, pitch: 0, cd: 0, legP: 0, init: false };
+
+        const fishList = [
+          { nx: 0.22, ny: 0.62, min: 0.04, max: 0.96, dir: 1, spd: 0.024, tp: 0.0, tf: 7.5, bf: 1.9, ba: 6.0, sc: 1.0, stroke: '#38fff2', fill: 'rgba(0,240,255,.14)' },
+          { nx: 0.78, ny: 0.44, min: 0.03, max: 0.97, dir: -1, spd: 0.028, tp: 1.8, tf: 8.6, bf: 2.3, ba: 5.0, sc: 0.86, stroke: '#2be0d2', fill: 'rgba(0,212,184,.15)' },
+          { nx: 0.50, ny: 0.73, min: 0.06, max: 0.94, dir: 1, spd: 0.021, tp: 3.4, tf: 6.8, bf: 1.6, ba: 4.5, sc: 0.80, stroke: '#5efaf0', fill: 'rgba(56,255,242,.13)' }
+        ];
+
+        const topRoots = [
+          [0.02, 0.23, 0.2], [0.055, 0.26, 1.1], [0.09, 0.20, 2.0], [0.13, 0.18, 0.7], [0.165, 0.14, 1.7],
+          [0.83, 0.15, 0.4], [0.87, 0.21, 1.4], [0.91, 0.25, 2.3], [0.945, 0.23, 0.9], [0.98, 0.19, 1.9]
+        ];
+        const topPads = [
+          [0.03, 5, 22, 6, -0.08, '#0b4f45'], [0.08, 8, 26, 7, 0.06, '#127866'], [0.14, 5, 19, 5.5, -0.04, '#0d5e52'],
+          [0.85, 6, 21, 6, 0.05, '#0b4f45'], [0.91, 8, 27, 7, -0.06, '#148570'], [0.97, 5, 22, 6, 0.07, '#0d5e52']
+        ];
+
+        let lastTime = performance.now();
+
+        function render(now) {
+          const dt = Math.min(0.05, Math.max(0.001, (now - lastTime) / 1000));
+          lastTime = now;
+          const t = now * 0.001;
+
+          ctx.drawImage(bgBuf, 0, 0, W, H);
+
+          ctx.save();
+          ctx.globalCompositeOperation = 'screen';
+          const sunX = W * 0.5;
+          for (let c = 0; c < 6; c++) {
+            const rx = Math.max(12, (95 - c * 11) + (reducedMotion ? 0 : Math.sin(t * 1.4 + c) * 14));
+            const cx = sunX + (reducedMotion ? 0 : Math.cos(t * 1.1 + c * 1.3) * 18);
+            ctx.fillStyle = `rgba(110, 255, 248, ${(0.18 - c * 0.022).toFixed(3)})`;
+            ctx.beginPath(); ctx.ellipse(cx, 8 + c * 9, rx, 3.2, 0, 0, Math.PI * 2); ctx.fill();
+          }
+          for (let i = 0; i < 7; i++) {
+            const u = (i / 6) - 0.5;
+            const sway = reducedMotion ? 0 : Math.sin(t * 0.65 + i * 1.1) * 14;
+            const topX = sunX + u * W * 0.24 + sway * 0.4;
+            const botX = sunX + u * W * 0.92 + sway;
+            const hTop = 16 + (i & 1) * 8, hBot = 68 + (i % 3) * 24;
+            const a = 0.11 + (i & 1) * 0.04;
+            const rg = ctx.createLinearGradient(topX, 0, botX, H * 0.85);
+            rg.addColorStop(0, `rgba(42,245,232,${a})`); rg.addColorStop(0.55, `rgba(0,196,180,${a * 0.42})`); rg.addColorStop(1, 'rgba(0,0,0,0)');
+            ctx.fillStyle = rg;
+            ctx.beginPath();
+            ctx.moveTo(topX - hTop, 0); ctx.lineTo(topX + hTop, 0);
+            ctx.lineTo(botX + hBot, H * 0.88); ctx.lineTo(botX - hBot, H * 0.88);
+            ctx.closePath(); ctx.fill();
+          }
+          ctx.restore();
+
+          for (let i = 0; i < topRoots.length; i++) {
+            const [nx, nLen, phase] = topRoots[i];
+            const rx = nx * W, rLen = nLen * H;
+            const sMid = reducedMotion ? 0 : Math.sin(t * 0.95 + phase) * 9;
+            const sTip = reducedMotion ? 0 : Math.sin(t * 0.95 + phase - 1.1) * 16;
+            const side = (i & 1) === 0 ? 14 : -14;
+
+            ctx.strokeStyle = (i & 1) === 0 ? 'rgba(34,158,128,.58)' : 'rgba(20,122,108,.48)';
+            ctx.lineWidth = 1.25;
+            ctx.beginPath(); ctx.moveTo(rx, 0);
+            ctx.bezierCurveTo(rx + sMid * 0.5, rLen * 0.35, rx + sMid, rLen * 0.7, rx + sTip, rLen);
+            ctx.stroke();
+
+            ctx.strokeStyle = 'rgba(42,184,148,.36)'; ctx.lineWidth = 0.85;
+            ctx.beginPath(); ctx.moveTo(rx + sMid * 0.45, rLen * 0.32);
+            ctx.quadraticCurveTo(rx + sMid * 0.9 + side * 0.7, rLen * 0.52, rx + sTip * 0.8 + side, rLen * 0.68);
+            ctx.stroke();
+          }
+          for (const [nx, y, rx, ry, rot, col] of topPads) {
+            ctx.save(); ctx.translate(nx * W, y); ctx.rotate(rot);
+            ctx.fillStyle = col; ctx.beginPath(); ctx.ellipse(0, 0, rx, ry, 0, 0, Math.PI * 2); ctx.fill();
+            ctx.strokeStyle = 'rgba(56,232,216,.35)'; ctx.lineWidth = 0.9; ctx.stroke();
+            ctx.restore();
+          }
+
+          ctx.lineWidth = 1.05;
+          for (let i = 0; i < bubbles.length; i++) {
+            const b = bubbles[i];
+            if (!reducedMotion) {
+              b.y -= b.vy * dt * 60;
+              b.x += Math.sin(t * 1.8 + b.p) * b.w * 0.35;
+              if (b.y < -12) {
+                b.y = H + 12;
+                const lane = i % 3;
+                b.x = (lane === 0 ? W * 0.31 : lane === 1 ? W * 0.67 : Math.random() * W) + (Math.random() - 0.5) * 44;
+              }
+            }
+            ctx.strokeStyle = 'rgba(130,252,246,.48)';
+            ctx.beginPath(); ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2); ctx.stroke();
+            ctx.fillStyle = 'rgba(220,255,254,.72)';
+            ctx.beginPath(); ctx.arc(b.x - b.r * 0.32, b.y - b.r * 0.32, Math.max(0.6, b.r * 0.28), 0, Math.PI * 2); ctx.fill();
+          }
+
+          ctx.drawImage(rearBuf, 0, 0, W, H);
+
+          for (let i = 0; i < cachedPlants.ribbons.length; i++) {
+            const b = cachedPlants.ribbons[i];
+            const mSway = reducedMotion ? 0 : Math.sin(t * 1.3 + b.p) * 9;
+            const tSway = reducedMotion ? 0 : Math.sin(t * 1.3 + b.p - 1.1) * 18;
+            const mx = b.bx + Math.cos(b.a) * b.l * 0.5 + mSway, my = b.by + Math.sin(b.a) * b.l * 0.5;
+            const tx = b.bx + Math.cos(b.a) * b.l + tSway, ty = b.by + Math.sin(b.a) * b.l;
+            const dx = tx - b.bx, dy = ty - b.by, len = Math.max(1, Math.hypot(dx, dy));
+            const nx = -dy / len, ny = dx / len;
+
+            ctx.fillStyle = b.grad;
+            ctx.beginPath();
+            ctx.moveTo(b.bx - nx * b.w * 0.5, b.by - ny * b.w * 0.5);
+            ctx.quadraticCurveTo(mx - nx * b.w * 0.35, my - ny * b.w * 0.35, tx, ty);
+            ctx.quadraticCurveTo(mx + nx * b.w * 0.35, my + ny * b.w * 0.35, b.bx + nx * b.w * 0.5, b.by + ny * b.w * 0.5);
+            ctx.closePath(); ctx.fill();
+          }
+
+          let perch = { x: W * 0.24, y: H * 0.72, ang: -0.7 };
+          for (let i = 0; i < cachedPlants.rosettes.length; i++) {
+            const lf = cachedPlants.rosettes[i];
+            const aMid = lf.a + (reducedMotion ? 0 : Math.sin(t * 1.15 + lf.p) * 0.055);
+            const aTip = lf.a + (reducedMotion ? 0 : Math.sin(t * 1.15 + lf.p - 0.95) * 0.11);
+            const mx = lf.bx + Math.cos(aMid) * lf.l * 0.52, my = lf.by + Math.sin(aMid) * lf.l * 0.52;
+            const tx = lf.bx + Math.cos(aTip) * lf.l, ty = lf.by + Math.sin(aTip) * lf.l;
+            const dx = tx - lf.bx, dy = ty - lf.by, len = Math.max(1, Math.hypot(dx, dy));
+            const nx = -dy / len, ny = dx / len;
+
+            ctx.fillStyle = lf.grad;
+            ctx.beginPath();
+            ctx.moveTo(lf.bx, lf.by);
+            ctx.quadraticCurveTo(mx + nx * lf.w, my + ny * lf.w, tx, ty);
+            ctx.quadraticCurveTo(mx - nx * lf.w, my - ny * lf.w, lf.bx, lf.by);
+            ctx.closePath(); ctx.fill();
+
+            ctx.strokeStyle = lf.cv; ctx.lineWidth = 1.05;
+            ctx.beginPath(); ctx.moveTo(lf.bx, lf.by); ctx.quadraticCurveTo(mx, my, tx * 0.94 + lf.bx * 0.06, ty * 0.94 + lf.by * 0.06); ctx.stroke();
+
+            if (lf.isPerch) {
+              const pT = 0.62, oT = 0.38;
+              perch = {
+                x: oT * oT * lf.bx + 2 * oT * pT * mx + pT * pT * tx,
+                y: oT * oT * lf.by + 2 * oT * pT * my + pT * pT * ty,
+                ang: Math.atan2(2 * oT * (my - lf.by) + 2 * pT * (ty - my), 2 * oT * (mx - lf.bx) + 2 * pT * (tx - mx))
+              };
+            }
+          }
+
+          ctx.drawImage(frontBuf, 0, 0, W, H);
+
+          for (let i = 0; i < snails.length; i++) {
+            const s = snails[i];
+            if (!reducedMotion) {
+              s.p += dt * (2.9 + i * 0.25);
+              s.nx += s.dir * s.spd * (0.72 + Math.max(0, Math.sin(s.p)) * 0.65) * dt;
+              if (s.nx > s.max) { s.nx = s.max; s.dir = -1; }
+              else if (s.nx < s.min) { s.nx = s.min; s.dir = 1; }
+            }
+            const sx = s.nx * W, sy = s.ridge(s.nx);
+            const ang = Math.atan2(s.ridge(Math.min(s.max + 0.01, s.nx + 0.008)) - s.ridge(Math.max(s.min - 0.01, s.nx - 0.008)), 0.016 * W);
+
+            ctx.save(); ctx.translate(sx, sy); ctx.rotate(ang); ctx.scale(s.dir * s.sc, s.sc);
+            const str = reducedMotion ? 0 : Math.sin(s.p) * 1.4;
+            const bob = reducedMotion ? 0 : Math.cos(s.p) * 0.7;
+            const tent = reducedMotion ? 0 : Math.sin(t * 3.1 + i) * 1.8;
+
+            ctx.fillStyle = 'rgba(26,198,184,.34)'; ctx.strokeStyle = s.stroke; ctx.lineWidth = 1.2;
+            ctx.beginPath();
+            ctx.moveTo(-13 - str * 0.4, 0); ctx.quadraticCurveTo(0, -3.5, 13 + str, -1.5);
+            ctx.quadraticCurveTo(15 + str, 0.5, 12 + str, 1.2); ctx.lineTo(-13 - str * 0.4, 1.2);
+            ctx.closePath(); ctx.fill(); ctx.stroke();
+
+            ctx.beginPath();
+            ctx.moveTo(11 + str, -1.5); ctx.quadraticCurveTo(15 + str, -7, 17 + str + tent, -9.5);
+            ctx.moveTo(9 + str, -1.5); ctx.quadraticCurveTo(12 + str, -6, 13 + str - tent * 0.6, -8.5);
+            ctx.stroke();
+
+            ctx.translate(-1, -7.2 + bob);
+            ctx.fillStyle = s.fill; ctx.lineWidth = 1.3;
+            ctx.beginPath(); ctx.arc(0, 0, 7.6, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+            ctx.beginPath(); ctx.arc(0.5, 0.3, 4.3, 0.2, Math.PI * 1.85); ctx.stroke();
+            ctx.beginPath(); ctx.arc(0.8, 0.4, 1.8, 0, Math.PI * 1.6); ctx.stroke();
+            ctx.restore();
+          }
+
+          if (!shrimp.init) { shrimp.x = perch.x; shrimp.y = perch.y - 8; shrimp.init = true; }
+          if (!reducedMotion) {
+            shrimp.timer += dt;
+            shrimp.legP += dt * (shrimp.mode === 'graze' ? 14 : 22);
+            if (shrimp.mode === 'graze') {
+              shrimp.x += (perch.x - shrimp.x) * Math.min(1, dt * 8);
+              shrimp.y += ((perch.y - 8) - shrimp.y) * Math.min(1, dt * 8);
+              shrimp.facing = 1; shrimp.pitch = perch.ang * 0.35;
+              if (shrimp.timer > 6.5) { shrimp.mode = 'dart'; shrimp.timer = 0; shrimp.cd = 0; shrimp.vx = 95; shrimp.vy = -28; }
+            } else if (shrimp.mode === 'dart') {
+              if ((shrimp.cd -= dt) <= 0 && shrimp.timer < 3.6) {
+                shrimp.cd = 0.85 + Math.random() * 0.45; shrimp.vx = 85 + Math.random() * 45; shrimp.vy = (Math.random() - 0.56) * 42;
+              }
+              shrimp.vx *= Math.pow(0.28, dt); shrimp.vy *= Math.pow(0.32, dt);
+              shrimp.x += (shrimp.vx + 16) * dt;
+              shrimp.y = Math.max(H * 0.38, Math.min(H * 0.78, shrimp.y + (shrimp.vy + Math.sin(t * 3.5) * 6) * dt));
+              shrimp.facing = 1; shrimp.pitch = Math.atan2(shrimp.vy, Math.max(25, shrimp.vx + 20)) * 0.6;
+              if (shrimp.timer > 4.2 || shrimp.x > W * 0.66) { shrimp.mode = 'return'; shrimp.timer = 0; }
+            } else {
+              const dx = perch.x - shrimp.x, dy = (perch.y - 8) - shrimp.y, dist = Math.hypot(dx, dy);
+              if (dist < 10 || shrimp.timer > 5.0) { shrimp.mode = 'graze'; shrimp.timer = 0; }
+              else {
+                shrimp.x += (dx / dist) * 52 * dt; shrimp.y += (dy / dist) * 52 * dt;
+                shrimp.facing = dx >= 0 ? 1 : -1; shrimp.pitch = Math.atan2(dy, Math.abs(dx)) * 0.45;
+              }
+            }
+          } else {
+            shrimp.x = perch.x; shrimp.y = perch.y - 8; shrimp.facing = 1; shrimp.pitch = perch.ang * 0.35;
+          }
+
+          ctx.save(); ctx.translate(shrimp.x, shrimp.y); ctx.scale(shrimp.facing, 1); ctx.rotate(shrimp.pitch);
+          const antSweep = shrimp.mode === 'dart' && shrimp.vx > 45 ? -14 : (reducedMotion ? 0 : Math.sin(t * 2.6) * 3.5);
+          ctx.strokeStyle = '#4dfcf0'; ctx.lineWidth = 1.15;
+          ctx.beginPath();
+          ctx.moveTo(14, -2); ctx.quadraticCurveTo(22, -13 + antSweep * 0.4, -2 + antSweep, -16);
+          ctx.moveTo(14, -1); ctx.quadraticCurveTo(25, -8 + antSweep * 0.3, 4 + antSweep, -11);
+          ctx.stroke();
+
+          ctx.fillStyle = 'rgba(0,240,255,.24)'; ctx.strokeStyle = '#38fff2'; ctx.lineWidth = 1.35;
+          ctx.beginPath();
+          ctx.moveTo(16, -1); ctx.quadraticCurveTo(8, -7, 0, -5); ctx.quadraticCurveTo(-11, -4, -19, 2);
+          ctx.lineTo(-24, 5); ctx.lineTo(-21, 7); ctx.lineTo(-16, 4);
+          ctx.quadraticCurveTo(-7, 2, 2, 3); ctx.quadraticCurveTo(10, 3, 16, -1);
+          ctx.closePath(); ctx.fill(); ctx.stroke();
+
+          ctx.beginPath();
+          ctx.moveTo(2, -4.5); ctx.lineTo(1, 2.5); ctx.moveTo(-4, -3.5); ctx.lineTo(-5, 2.2); ctx.moveTo(-10, -2); ctx.lineTo(-11, 2.5);
+          for (let l = 0; l < 4; l++) {
+            const lx = 8 - l * 3.8;
+            const sw = reducedMotion ? 0 : Math.sin(shrimp.legP + l * 1.1) * (shrimp.mode === 'graze' ? 1.8 : 2.6);
+            ctx.moveTo(lx, 2.5); ctx.lineTo(lx + (shrimp.mode === 'graze' ? 2.5 : -1) + sw, 8);
+          }
+          ctx.stroke();
+          ctx.fillStyle = '#03151c'; ctx.beginPath(); ctx.arc(11.5, -1.5, 1.3, 0, Math.PI * 2); ctx.fill();
+          ctx.restore();
+
+          for (let i = 0; i < fishList.length; i++) {
+            const f = fishList[i];
+            if (!reducedMotion) {
+              f.tp += dt * f.tf;
+              f.nx += f.dir * f.spd * dt;
+              if (f.nx > f.max) { f.nx = f.max; f.dir = -1; }
+              else if (f.nx < f.min) { f.nx = f.min; f.dir = 1; }
+            }
+            const gx = f.nx * W, gy = f.ny * H + (reducedMotion ? 0 : Math.sin(t * f.bf + i * 1.4) * f.ba);
+            const tw = reducedMotion ? 0 : Math.sin(f.tp) * 3.6;
+
+            ctx.save(); ctx.translate(gx, gy); ctx.scale(f.dir * f.sc, f.sc);
+            ctx.strokeStyle = f.stroke; ctx.fillStyle = f.fill; ctx.lineWidth = 1.25; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+            ctx.beginPath();
+            ctx.moveTo(13, 0); ctx.quadraticCurveTo(6, -4.5, -2, -2.5); ctx.lineTo(-9, -1.6);
+            ctx.quadraticCurveTo(-18, -7 + tw * 0.6, -24, -8.5 + tw);
+            ctx.quadraticCurveTo(-21, 0, -24, 8.5 + tw);
+            ctx.quadraticCurveTo(-18, 7 + tw * 0.6, -9, 1.6);
+            ctx.lineTo(-2, 2.5); ctx.quadraticCurveTo(6, 4.2, 13, 0);
+            ctx.closePath(); ctx.fill(); ctx.stroke();
+
+            ctx.beginPath();
+            ctx.moveTo(-1, -2.5); ctx.quadraticCurveTo(-5, -8.5, -10, -7.5 + tw * 0.3); ctx.quadraticCurveTo(-7, -3, -5, -2);
+            ctx.moveTo(3, 1.5); ctx.lineTo(-1, 5.5); ctx.lineTo(1, 2);
+            ctx.stroke();
+
+            ctx.lineWidth = 0.85;
+            ctx.beginPath();
+            ctx.moveTo(-11, -0.6); ctx.lineTo(-22, -4.2 + tw * 0.8);
+            ctx.moveTo(-11, 0.6); ctx.lineTo(-22, 4.2 + tw * 0.8);
+            ctx.stroke();
+
+            ctx.fillStyle = '#00f0ff'; ctx.beginPath(); ctx.arc(8.5, -0.8, 1.2, 0, Math.PI * 2); ctx.fill();
+            ctx.restore();
+          }
+
+          requestAnimationFrame(render);
+        }
+
+        requestAnimationFrame(render);
+      } catch (_) {}
+    })();
+  </script>
+</body>
+</html>
